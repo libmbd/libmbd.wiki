@@ -1,1 +1,1 @@
-Welcome to the libmbd wiki!
+- [Changelog](../Changelog)
