@@ -5,6 +5,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.7] - 2023-06-30
+
+### Changed
+
+- Libmbd renamed to libMBD
+
 ## [0.12.6] - 2022-08-09
 
 ### Added
@@ -225,7 +231,8 @@ Completely reworked.
 - Analytical gradients including lattice-vector derivatives.
 - Scalapack parallelization of all calculations.
 
-[unreleased]: https://github.com/libmbd/libmbd/compare/0.12.6...HEAD
+[unreleased]: https://github.com/libmbd/libmbd/compare/0.12.7...HEAD
+[0.12.7]: https://github.com/libmbd/libmbd/compare/0.12.6...0.12.7
 [0.12.6]: https://github.com/libmbd/libmbd/compare/0.12.5...0.12.6
 [0.12.5]: https://github.com/libmbd/libmbd/compare/0.12.4...0.12.5
 [0.12.4]: https://github.com/libmbd/libmbd/compare/0.12.3...0.12.4
