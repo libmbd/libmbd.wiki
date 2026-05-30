@@ -1,5 +1,3 @@
-# Issue #76: ScaLAPACK/MPI gradient tests crash on big-endian s390x
-
 Reference: <https://github.com/libmbd/libmbd/issues/76>
 
 ## Symptom
