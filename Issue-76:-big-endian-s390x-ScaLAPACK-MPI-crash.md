@@ -71,18 +71,30 @@ distro builds (e.g. Fedora 40, `ch4:ofi`) take the affected path by default.
 
 ## Reproduction
 
-`devtools/reproduce-issue-76.sh` builds and runs the failing gradient tests in an
-emulated big-endian s390x Fedora container (Fedora's MPICH uses the `ch4`
-device). It needs Docker with QEMU binfmt for s390x:
+The crash can be reproduced in an emulated big-endian s390x Fedora container
+(Fedora's MPICH uses the affected `ch4` device). It needs Docker with QEMU
+binfmt for s390x:
 
 ```sh
 docker run --privileged --rm tonistiigi/binfmt --install s390x
-devtools/reproduce-issue-76.sh                  # expected to reproduce on MPICH < 5.0.1
-WORKAROUND=1 devtools/reproduce-issue-76.sh     # applies the CVAR workaround
+docker run --rm --platform linux/s390x -v "$PWD":/src:ro fedora:40 bash -euxo pipefail -c '
+  dnf install -y -q mpich-devel scalapack-mpich-devel gcc-gfortran \
+      lapack-devel cmake make git diffutils
+  export PATH=/usr/lib64/mpich/bin:$PATH
+  export LD_LIBRARY_PATH=/usr/lib64/mpich/lib
+  cp -r /src /build && cd /build && rm -rf build
+  cmake -B build -DCMAKE_BUILD_TYPE=Debug -DENABLE_SCALAPACK_MPI=ON \
+      -DCMAKE_Fortran_COMPILER=mpif90 -DMPI_Fortran_COMPILER=mpif90 \
+      -DSCALAPACK_LIBRARY=/usr/lib64/mpich/lib/libscalapack.so
+  cmake --build build -j "$(nproc)"
+  # crashes on MPICH < 5.0.1; prepend the CVAR below to apply the workaround
+  mpiexec -n 3 ./build/tests/mbd_grad_tests mbd_rsscs_deriv_expl
+'
 ```
 
-The real reference environment remains native s390x (e.g. an IBM LinuxONE
-instance or a distro s390x porterbox).
+(Prepend `MPIR_CVAR_BCAST_POSIX_INTRA_ALGORITHM=mpir` to the `mpiexec` line to
+exercise the workaround.) The real reference environment remains native s390x
+(e.g. an IBM LinuxONE instance or a distro s390x porterbox).
 
 ## References
 
