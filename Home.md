@@ -1,2 +1,1 @@
-- [Changelog](Changelog)
 - [Issue #76: big-endian s390x ScaLAPACK/MPI crash](Issue-76:-big-endian-s390x-ScaLAPACK-MPI-crash)
